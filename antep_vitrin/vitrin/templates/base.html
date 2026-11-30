@@ -39,8 +39,6 @@
                     <a href="{% url 'kayit_ol' %}" class="btn btn-antep fw-bold btn-sm">Kayıt Ol</a>
                 {% endif %}
             </div>
-                </a>
-            </div>
         </div>
     </nav>
 
@@ -79,21 +77,30 @@
     <!-- Bootstrap JS  -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     
-    <!-- Her sayfada kullanabileceğimiz global bildirim fonksiyonu -->
-    <script>
-        function bildirimGoster(mesaj, tip = 'bg-success') {
-            const toastElement = document.getElementById('sistemBildirimi');
-            const mesajElement = document.getElementById('bildirimMesaji');
-            
-            // Rengi ayarla (başarılıysa yeşil bg-success, hataysa kırmızı bg-danger)
-            toastElement.className = `toast align-items-center text-white border-0 ${tip}`;
-            mesajElement.textContent = mesaj;
-            
-            const toast = new bootstrap.Toast(toastElement);
-            toast.show();
-        }
-    </script>
-    {% block extra_js %}{% endblock %}
+        <!-- Her sayfada kullanabileceğimiz global bildirim ve POST fonksiyonları -->
+ <script>
+     function bildirimGoster(mesaj, tip = 'bg-success') {
+         const toastElement = document.getElementById('sistemBildirimi');
+         const mesajElement = document.getElementById('bildirimMesaji');
+
+         // Rengi ayarla (başarılıysa yeşil bg-success, hataysa kırmızı bg-danger)
+         toastElement.className = `toast align-items-center text-white border-0 ${tip}`;
+         mesajElement.textContent = mesaj;
+
+         const toast = new bootstrap.Toast(toastElement);
+         toast.show();
+     }
+
+     function postIstegi(url) {
+         return fetch(url, {
+             method: 'POST',
+             headers: {
+                 'X-CSRFToken': '{{ csrf_token }}'
+             }
+         });
+     }
+ </script>
+ {% block extra_js %}{% endblock %}
 </body>
 </body>
 </html>

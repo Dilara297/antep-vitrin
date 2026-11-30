@@ -52,14 +52,15 @@
 </div>
 
 <!-- JavaScript ile arka plandaki JSON uç noktamıza sessizce istek atıyoruz -->
+{% endblock %}
+
+{% block extra_js %}
 <script>
     document.querySelectorAll('.sepete-ekle-btn').forEach(button => {
         button.addEventListener('click', function() {
-            // Tıklanan butonun içindeki ürün ID'sini al
             const urunId = this.getAttribute('data-urun-id');
-            
-            // Backend'e Fetch API ile istek gönder (Sayfa yenilenmez)
-            fetch(`/sepet/ekle/${urunId}/`)
+
+            postIstegi(`/sepet/ekle/${urunId}/`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.hata) {

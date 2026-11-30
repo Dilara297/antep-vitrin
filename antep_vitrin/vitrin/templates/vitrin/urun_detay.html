@@ -62,12 +62,15 @@
 </div>
 
 <!-- Ana sayfadaki aynı Fetch API mantığıyla arka plana sessiz istek atıyoruz -->
+{% endblock %}
+
+{% block extra_js %}
 <script>
     document.querySelectorAll('.sepete-ekle-btn').forEach(button => {
         button.addEventListener('click', function() {
             const urunId = this.getAttribute('data-urun-id');
-            
-            fetch(`/sepet/ekle/${urunId}/`)
+
+            postIstegi(`/sepet/ekle/${urunId}/`)
                 .then(response => response.json())
                 .then(data => {
                     if (data.hata) {

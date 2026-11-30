@@ -176,9 +176,15 @@
     document.querySelectorAll('.adet-artir-btn').forEach(button => {
         button.addEventListener('click', function() {
             const urunId = this.getAttribute('data-urun-id');
-            fetch(`/sepet/ekle/${urunId}/`)
+            postIstegi(`/sepet/ekle/${urunId}/`)
                 .then(response => response.json())
-                .then(data => window.location.reload())
+                .then(data => {
+                    if (data.hata) {
+                        bildirimGoster(`⚠️ ${data.hata}`, 'bg-danger');
+                    } else {
+                        window.location.reload();
+                    }
+                })
                 .catch(error => console.error('Hata:', error));
         });
     });
@@ -187,9 +193,15 @@
     document.querySelectorAll('.adet-azalt-btn').forEach(button => {
         button.addEventListener('click', function() {
             const urunId = this.getAttribute('data-urun-id');
-            fetch(`/sepet/cikar/${urunId}/`)
+            postIstegi(`/sepet/cikar/${urunId}/`)
                 .then(response => response.json())
-                .then(data => window.location.reload())
+                .then(data => {
+                    if (data.hata) {
+                        bildirimGoster(`⚠️ ${data.hata}`, 'bg-danger');
+                    } else {
+                        window.location.reload();
+                    }
+                })
                 .catch(error => console.error('Hata:', error));
         });
     });
@@ -209,10 +221,12 @@
         if (!silinecekUrunId) return;
         silOnayModal.hide();
 
-        fetch(`/sepet/cikar/${silinecekUrunId}/?tumu=1`)
+        postIstegi(`/sepet/cikar/${silinecekUrunId}/?tumu=1`)
             .then(response => response.json())
             .then(data => {
-                if (typeof bildirimGoster === 'function') {
+                if (data.hata) {
+                    bildirimGoster(`⚠️ ${data.hata}`, 'bg-danger');
+                } else if (typeof bildirimGoster === 'function') {
                     bildirimGoster(data.mesaj, 'bg-danger');
                     setTimeout(() => { window.location.reload(); }, 1000);
                 } else {
